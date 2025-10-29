@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chrome & Burger</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Luckiest+Guy&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            background-color: #FFF8E1; /* A warmer background */
+            color: #5D4037; /* A brown color for text */
+        }
+
+        header {
+            background-color: #FF8F00; /* A fun, vibrant orange */
+            color: white;
+            padding: 1rem 0;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #5D4037;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 0.6s forwards;
+        }
+        
+        /* Stagger the animation for each section */
+        section:nth-child(1) { animation-delay: 0.2s; }
+        section:nth-child(2) { animation-delay: 0.4s; }
+        section:nth-child(3) { animation-delay: 0.6s; }
+        section:nth-child(4) { animation-delay: 0.8s; }
+
+
+        #home {
+            text-align: center;
+        }
+
+        #home h2 {
+            font-family: 'Luckiest Guy', cursive;
+            font-size: 3rem;
+            color: #FF6F00;
+        }
+
+        #home img {
+            max-width: 600px; /* Reduced size */
+            width: 80%;
+            height: auto;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+        }
+
+        .menu-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .menu-item {
+            width: 30%;
+            margin-bottom: 20px;
+            text-align: center;
+            background: #fff;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .menu-item h3 {
+            margin-top: 15px;
+            font-family: 'Luckiest Guy', cursive;
+            color: #FF8F00;
+        }
+
+        #contact form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        #contact input, #contact textarea {
+            padding: 12px;
+            margin-bottom: 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        #contact button {
+            padding: 15px;
+            background: linear-gradient(45deg, #FF8F00, #FF6F00);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        #contact button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #5D4037; /* Dark brown footer */
+            color: white;
+        }
+
+        footer a {
+            color: #FFC107; /* Amber color for links */
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        footer a:hover {
+            color: white;
+        }
+
+        .cta-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: linear-gradient(45deg, #FF8F00, #FF6F00);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(255, 111, 0, 0.5);
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .menu-item {
+                width: 45%;
+            }
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .menu-item {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Chrome & Burger</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#menu">Menu</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home">
+            <h2>Welcome to Chrome & Burger!</h2>
+            <p>The best burgers in town, served right from our food truck.</p>
+            <img src="assets/jpeg/BurgerTruck.jpeg" alt="Burger Food Truck">
+            <br>
+            <a href="#menu" class="cta-button">View Our Menu</a>
+        </section>
+
+        <section id="menu">
+            <h2>Our Menu</h2>
+            <div class="menu-container">
+                <div class="menu-item">
+                    <img src="assets/jpeg/TheAllAmerican.jpeg" alt="The All American Burger">
+                    <h3>The All American</h3>
+                    <p>A classic beef burger with cheese, lettuce, tomato, and our special sauce.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="assets/jpeg/BaconCheeseburger.jpeg" alt="Bacon Cheeseburger">
+                    <h3>Bacon Cheeseburger</h3>
+                    <p>Loaded with crispy bacon and melted cheddar cheese.</p>
+                </div>
+                <div class="menu-item">
+                    <img src="assets/jpeg/TheAlohaBurger.jpeg" alt="The Aloha Burger">
+                    <h3>The Aloha Burger</h3>
+                    <p>A taste of the islands with grilled pineapple and teriyaki glaze.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about">
+            <h2>About Us</h2>
+            <p>We are a family-owned food truck with a passion for making great burgers. We believe in using only the freshest ingredients and providing our customers with a memorable experience.</p>
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>Find us on the corner of Delicious and Awesome!</p>
+            <p>Phone: 555-555-5555 | Email: contact@chromeandburger.com</p>
+            <form>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>
+            <a href="#">Facebook</a> |
+            <a href="#">Instagram</a> |
+            <a href="#">Twitter</a>
+        </p>
+        <p>&copy; 2024 Chrome & Burger. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
